@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discipline System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-bg" aria-hidden="true"></div>
+
+    <main class="auth-screen" id="authScreen">
+      <section class="auth-scene">
+        <header class="auth-header">
+          <h1 id="authTitle">KẾT NỐI HỆ THỐNG</h1>
+          <p id="authStep">BƯỚC 1 / 2</p>
+        </header>
+
+        <div class="auth-coach" aria-hidden="true">
+          <img src="assets/coach.png" alt="" />
+        </div>
+
+        <article class="auth-dialogue" aria-live="polite">
+          <p class="panel-kicker">HUẤN LUYỆN VIÊN</p>
+          <p id="authDialogue">
+            Chào mừng.<br />
+            Trước khi bắt đầu, tao cần biết mày muốn đăng nhập hay đăng ký.
+          </p>
+        </article>
+
+        <section class="auth-input-panel">
+          <button class="ghost-btn auth-back is-hidden" id="authBackBtn" type="button">‹ Quay lại</button>
+          <div class="auth-choice" id="authChoice">
+            <button class="primary-btn auth-submit" data-auth-tab="login" type="button">ĐĂNG NHẬP</button>
+            <button class="primary-btn auth-submit" data-auth-tab="register" type="button">ĐĂNG KÝ</button>
+          </div>
+
+        <form class="auth-form" id="loginForm">
+          <label>
+            Email
+            <input id="loginEmail" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required />
+          </label>
+          <button class="primary-btn auth-submit" type="submit">VÀO HỆ THỐNG</button>
+        </form>
+
+        <form class="auth-form is-hidden" id="registerForm">
+          <label>
+            Tên
+            <input id="registerName" type="text" autocomplete="name" minlength="2" required />
+          </label>
+          <label>
+            Email
+            <input id="registerEmail" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required />
+          </label>
+          <label>
+            Mục tiêu chính
+            <input id="registerGoals" type="text" placeholder="Ví dụ: tập luyện, học tập, ngủ sớm" />
+          </label>
+          <label>
+            Điểm yếu
+            <input id="registerWeaknesses" type="text" placeholder="Ví dụ: thức khuya, lười vận động, mất tập trung" />
+          </label>
+          <button class="primary-btn auth-submit" type="submit">TẠO TÀI KHOẢN</button>
+        </form>
+
+          <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+          <p class="auth-note">* Hãy trả lời thật. Tao không ở đây để nghe mày nói dối.</p>
+        </section>
+      </section>
+    </main>
+
+    <div class="dashboard is-hidden" id="dashboard" data-page="home">
+      <aside class="sidebar left-sidebar" aria-label="Player dashboard">
+        <section class="panel player-panel">
+          <p class="panel-kicker">PLAYER</p>
+          <div class="player-row">
+            <div class="emblem large player-avatar" aria-hidden="true"></div>
+            <div>
+              <h1 id="playerName">player</h1>
+              <p id="playerLevel">Level 0</p>
+              <div class="meter small" aria-label="0 trên 2500 XP">
+                <span id="playerXpBar" style="--value: 0%"></span>
+              </div>
+              <strong class="xp-text" id="playerXpText">0 / 2500 XP</strong>
+              <button class="ghost-btn compact" id="logoutBtn" type="button">Đăng xuất</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel rank-panel">
+          <p class="panel-kicker">RANK</p>
+          <div class="rank-row">
+            <div class="emblem" aria-hidden="true"><span>✦</span></div>
+            <div class="rank-copy">
+              <h2 id="playerRank">VÔ HẠNG</h2>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel stats-panel">
+          <p class="panel-kicker">STATS</p>
+          <div class="stat" data-stat="strength">
+            <span class="stat-icon">●</span>
+            <div>
+              <div class="stat-label"><span>SỨC MẠNH</span><b>0</b></div>
+              <div class="meter purple"><span style="--value: 0%"></span></div>
+            </div>
+          </div>
+          <div class="stat" data-stat="intelligence">
+            <span class="stat-icon">◌</span>
+            <div>
+              <div class="stat-label"><span>THÔNG MINH</span><b>0</b></div>
+              <div class="meter blue"><span style="--value: 0%"></span></div>
+            </div>
+          </div>
+          <div class="stat" data-stat="stamina">
+            <span class="stat-icon">♥</span>
+            <div>
+              <div class="stat-label"><span>SỨC BỀN</span><b>0</b></div>
+              <div class="meter green"><span style="--value: 0%"></span></div>
+            </div>
+          </div>
+          <div class="stat" data-stat="discipline">
+            <span class="stat-icon">◎</span>
+            <div>
+              <div class="stat-label"><span>KỶ LUẬT</span><b>0</b></div>
+              <div class="meter gold"><span style="--value: 0%"></span></div>
+            </div>
+          </div>
+          <div class="stat" data-stat="charisma">
+            <span class="stat-icon">◒</span>
+            <div>
+              <div class="stat-label"><span>CHARISMA</span><b>0</b></div>
+              <div class="meter red"><span style="--value: 0%"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel streak-panel">
+          <p class="panel-kicker">STREAK</p>
+          <div class="streak">
+            <span class="flame">▲</span>
+            <div>
+              <strong id="streakCount">0</strong>
+              <span>DAYS</span>
+            </div>
+          </div>
+          <p>Keep it up.</p>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-page-target="home" type="button" title="Home">
+            <span>⌂</span><small>HOME</small>
+          </button>
+          <button class="nav-btn" data-page-target="stats" type="button" title="Stats">
+            <span>▥</span><small>STATS</small>
+          </button>
+          <button class="nav-btn" data-page-target="quests" type="button" title="Quests">
+            <span>☷</span><small>QUESTS</small>
+          </button>
+          <button class="nav-btn" data-page-target="shop" type="button" title="Shop">
+            <span>▰</span><small>SHOP</small>
+          </button>
+          <button class="nav-btn" data-page-target="profile" type="button" title="Profile">
+            <span>●</span><small>PROFILE</small>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-stage">
+        <section class="hero-zone" aria-label="Coach message">
+          <div class="room-label left">DISCIPLINE<br />BEATS<br />MOTIVATION</div>
+          <div class="room-label right">NO PAIN<br />NO GAIN</div>
+          <div class="coach-figure" aria-hidden="true">
+            <img src="assets/coach.png" alt="" />
+          </div>
+          <article class="coach-box" aria-live="polite">
+            <div>
+              <div class="coach-meta">
+                <span id="coachDate">--/--/----</span>
+                <span id="coachTime">--:--</span>
+              </div>
+              <p class="panel-kicker">COACH</p>
+              <p id="coachMessage">
+                Chào mừng trở lại, player.<br />
+                Không có tài năng gì ở đây cả. Chỉ có kỷ luật.<br />
+                Mày đã sẵn sàng hoàn thành nhiệm vụ hôm nay chưa?
+              </p>
+            </div>
+            <button class="next-btn" id="nextCoach" type="button" title="Tin nhắn tiếp theo">▾</button>
+          </article>
+        </section>
+
+        <section class="mission-card" aria-labelledby="missionTitle">
+          <div class="mission-header">
+            <span></span>
+            <h2 id="missionTitle">NHIỆM VỤ HỆ THỐNG</h2>
+            <span></span>
+          </div>
+
+          <div class="mission-body">
+            <div class="quest-badge" aria-hidden="true">☷</div>
+            <div class="quest-content">
+              <h3 id="questTitle">ĐANG TẢI NHIỆM VỤ</h3>
+              <p id="questQuote">“Đợi dữ liệu không phải cái cớ để đứng yên.”</p>
+
+              <div class="task-list" id="taskList"></div>
+            </div>
+          </div>
+
+          <div class="reward-row">
+            <div class="reward-copy" id="rewardSummary">
+              <p>PHẦN THƯỞNG</p>
+              <strong class="gold-text" id="rewardXp">+250 XP</strong>
+              <span id="rewardStats"></span>
+            </div>
+            <button class="primary-btn" data-modal="mission" type="button">
+              CHI TIẾT NHIỆM VỤ <span>›</span>
+            </button>
+            <button class="primary-btn" id="generateQuestBtn" type="button">
+              TẠO NHIỆM VỤ HÔM NAY <span>↻</span>
+            </button>
+            <button class="primary-btn" id="calendarBtn" type="button">
+              MỞ LỊCH <span>□</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="chat-panel" aria-label="Coach chat">
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">Nhập câu trả lời</label>
+            <input id="chatInput" name="message" autocomplete="off" placeholder="Nhập câu trả lời..." />
+            <button class="send-btn" type="submit" title="Gửi tin nhắn">➤</button>
+          </form>
+        </section>
+      </main>
+
+      <aside class="sidebar right-sidebar" aria-label="System information">
+        <section class="panel info-panel">
+          <p class="panel-kicker">INFORMATION</p>
+          <p>Giới hạn của mày<br />chỉ nằm trong đầu mày.<br />Phá nó đi.</p>
+        </section>
+
+        <section class="panel progress-panel">
+          <p class="panel-kicker">PROGRESS</p>
+          <button class="progress-ring" data-modal="progress" type="button" aria-label="Xem tiến độ hôm nay">
+            <span id="progressValue">0%</span>
+            <small>HÔM NAY</small>
+          </button>
+          <button class="ghost-btn wide" data-modal="progress" type="button">XEM CHI TIẾT</button>
+        </section>
+
+        <section class="panel next-rank-panel">
+          <p class="panel-kicker">NEXT RANK</p>
+          <div class="next-rank">
+            <div class="emblem small-emblem" aria-hidden="true"><span>✦</span></div>
+            <strong id="nextRankCurrent">VÔ HẠNG</strong>
+            <span>›</span>
+            <strong id="nextRankTarget">ĐỒNG I</strong>
+            <div class="emblem small-emblem warm" aria-hidden="true"><span>✦</span></div>
+          </div>
+          <div class="meter gold">
+            <span id="nextRankBar" style="--value: 0%"></span>
+          </div>
+          <p class="xp-text" id="nextRankText">Level 0 / 5</p>
+        </section>
+
+        <section class="panel achievements-panel">
+          <p class="panel-kicker">RECENT ACHIEVEMENTS</p>
+          <div id="achievementsList"></div>
+        </section>
+      </aside>
+    </div>
+
+    <dialog class="modal" id="infoModal">
+      <div class="modal-card">
+        <button class="modal-close" id="closeModal" type="button" aria-label="Đóng">×</button>
+        <p class="panel-kicker" id="modalKicker">SYSTEM</p>
+        <h2 id="modalTitle">Chi tiết</h2>
+        <div id="modalBody"></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="calendarModal">
+      <div class="modal-card">
+        <button class="modal-close" id="closeCalendarModal" type="button" aria-label="Đóng">×</button>
+        <p class="panel-kicker">CALENDAR</p>
+        <h2>Lời nhắc kỷ luật</h2>
+        <form class="reminder-form" id="reminderForm">
+          <label>
+            Ngày
+            <input id="reminderDate" type="date" required />
+          </label>
+          <label>
+            Lời nhắc
+            <input id="reminderText" type="text" placeholder="Ví dụ: kiểm tra lại mục tiêu tuần" required />
+          </label>
+          <button class="primary-btn" type="submit">ĐẶT LỜI NHẮC</button>
+        </form>
+        <div class="reminder-list" id="reminderList"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

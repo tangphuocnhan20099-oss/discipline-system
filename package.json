@@ -1,0 +1,14 @@
+{
+  "name": "discipline-system-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-page discipline dashboard with Groq-powered coach chat.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
